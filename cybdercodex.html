@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Кибер-Кодекс - Генератор</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .step h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .question {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #ecf0f1;
+        }
+        
+        .question p {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .options {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .option-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .option-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .option-btn.selected {
+            border-color: #2ecc71;
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-generate {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4);
+        }
+        
+        .result {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .result h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: white;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: #2c3e50;
+            border: 10px solid #2ecc71;
+        }
+        
+        .status {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .check-results {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        .check-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tips {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #2c3e50;
+        }
+        
+        .tip-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .tip-emoji {
+            font-size: 20px;
+            margin-right: 12px;
+            min-width: 30px;
+        }
+        
+        .btn-print {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 20px;
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-print:hover {
+            background: #c0392b;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .result, .result * {
+                visibility: visible;
+            }
+            .result {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .btn-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ ГЕНЕРАТОР КИБЕР-КОДЕКСА</h1>
+            <p class="subtitle">Создайте свой персональный свод правил кибербезопасности</p>
+        </header>
+
+        <!-- ШАГ 1: Данные пользователя -->
+        <div class="step" id="step1">
+            <h2>👤 ШАГ 1: ВАШИ ДАННЫЕ</h2>
+            <input type="text" id="userName" placeholder="Ваше имя" required>
+            <input type="text" id="userAlias" placeholder="Ваш кибер-псевдоним" required>
+            <input type="number" id="userAge" placeholder="Ваш возраст" min="10" max="99" required>
+        </div>
+
+        <!-- ШАГ 2: 10 ВОПРОСОВ -->
+        <div class="step" id="step2">
+            <h2>🔐 ШАГ 2: ВАША БЕЗОПАСНОСТЬ (10 вопросов)</h2>
+            
+            <div class="question">
+                <p>1. Используете ли вы РАЗНЫЕ пароли для разных сайтов?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="1" data-value="yes">✅ Да, всегда разные</button>
+                    <button class="option-btn" data-question="1" data-value="no">❌ Нет, один везде</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>2. Длина ваших паролей больше 8 символов?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="2" data-value="yes">✅ Да, 12+ символов</button>
+                    <button class="option-btn" data-question="2" data-value="no">❌ Нет, короче</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>3. Включена ли у вас ДВУХФАКТОРНАЯ аутентификация?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="3" data-value="yes">✅ Да, на важных аккаунтах</button>
+                    <button class="option-btn" data-question="3" data-value="no">❌ Нет</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>4. Ваши соцсети в режиме ПРИВАТНОСТИ?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="4" data-value="yes">✅ Да, профили закрыты</button>
+                    <button class="option-btn" data-question="4" data-value="no">❌ Нет, открытые</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>5. ОБНОВЛЯЕТЕ ли вы программы регулярно?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="5" data-value="yes">✅ Да, автоматически</button>
+                    <button class="option-btn" data-question="5" data-value="no">❌ Нет, редко</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>6. Делаете ли вы РЕЗЕРВНЫЕ копии важных файлов?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="6" data-value="yes">✅ Да, в облаке</button>
+                    <button class="option-btn" data-question="6" data-value="no">❌ Нет</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>7. Знаете ли вы, как ПОДАТЬ ЖАЛОБУ на нарушителя?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="7" data-value="yes">✅ Да, знаю процедуру</button>
+                    <button class="option-btn" data-question="7" data-value="no">❌ Нет, не знаю</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>8. Используете ли вы ПИРАТСКИЙ софт?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="8" data-value="no">✅ Нет, только лицензионный</button>
+                    <button class="option-btn" data-question="8" data-value="yes">❌ Да, использую</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>9. ПРОВЕРЯЕТЕ ли вы ссылки перед кликом?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="9" data-value="yes">✅ Да, всегда проверяю</button>
+                    <button class="option-btn" data-question="9" data-value="no">❌ Нет, кликаю сразу</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>10. Делитесь ли вы ЛИЧНЫМИ данными с незнакомцами?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="10" data-value="no">✅ Нет, никогда</button>
+                    <button class="option-btn" data-question="10" data-value="yes">❌ Да, иногда</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка генерации -->
+        <button class="btn-generate" id="generateBtn">🎯 СОЗДАТЬ МОЙ КИБЕР-КОДЕКС</button>
+
+        <!-- Результат -->
+        <div class="result" id="result">
+            <h2>🎉 ВАШ КИБЕР-КОДЕКС ГОТОВ!</h2>
+            
+            <div class="user-info" id="userInfo"></div>
+            
+            <div class="score-circle" id="scoreCircle">
+                <span id="scorePercent">0%</span>
+            </div>
+            
+            <div class="status" id="statusText">Статус</div>
+            
+            <!-- Результаты проверки -->
+            <div class="check-results">
+                <h3 style="margin-bottom: 15px;">📊 РЕЗУЛЬТАТЫ ПРОВЕРКИ:</h3>
+                <div id="checkResultsList"></div>
+            </div>
+            
+            <!-- Советы по безопасности -->
+            <div class="tips">
+                <h3 style="margin-bottom: 15px;">💡 15 ПРАВИЛ КИБЕРБЕЗОПАСНОСТИ:</h3>
+                <div id="tipsList"></div>
+            </div>
+            
+            <!-- План действий -->
+            <div class="tips">
+                <h3 style="margin-bottom: 15px;">🎯 ВАШ ПЛАН УЛУЧШЕНИЙ:</h3>
+                <div id="actionPlan"></div>
+            </div>
+            
+            <!-- Экстренные контакты -->
+            <div class="tips">
+                <h3 style="margin-bottom: 15px;">⚡ ЭКСТРЕННЫЕ КОНТАКТЫ:</h3>
+                <div class="tip-item">
+                    <span class="tip-emoji">📞</span>
+                    <span>Телефон доверия для детей: <strong>8-800-2000-122</strong></span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-emoji">🛡️</span>
+                    <span>Помощь при кибербуллинге: <strong>8-800-250-00-15</strong></span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-emoji">🔗</span>
+                    <span>Роскомнадзор (жалобы): <strong>https://rkn.gov.ru</strong></span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-emoji">👤</span>
+                    <span>Ваш доверенный взрослый: <strong>________________</strong></span>
+                </div>
+            </div>
+            
+            <!-- Генератор пароля -->
+            <div class="tips">
+                <h3 style="margin-bottom: 15px;">🔐 ВАШ БЕЗОПАСНЫЙ ПАРОЛЕНЬ:</h3>
+                <div class="tip-item">
+                    <span class="tip-emoji">🎲</span>
+                    <span><strong id="generatedPassword">Солнце!42Гора</strong> (пример сложного пароля)</span>
+                </div>
+            </div>
+            
+            <button class="btn-print" onclick="window.print()">🖨️ РАСПЕЧАТАТЬ КОДЕКС</button>
+        </div>
+    </div>
+
+    <script>
+        let answers = {};
+        
+        // Обработка выбора ответов
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                const value = this.getAttribute('data-value');
+                
+                // Снимаем выделение с других кнопок этого вопроса
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('selected');
+                });
+                
+                // Выделяем выбранную
+                this.classList.add('selected');
+                answers[question] = value;
+            });
+        });
+        
+        // Генерация кодекса
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            // Проверяем заполнение
+            const name = document.getElementById('userName').value;
+            const alias = document.getElementById('userAlias').value;
+            const age = document.getElementById('userAge').value;
+            
+            if (!name || !alias || !age) {
+                alert('Пожалуйста, заполните все поля в Шаге 1!');
+                return;
+            }
+            
+            if (Object.keys(answers).length < 10) {
+                alert('Пожалуйста, ответьте на все 10 вопросов!');
+                return;
+            }
+            
+            // Рассчитываем баллы (вопрос 8 и 10 инвертированы)
+            let score = 0;
+            const checkItems = [
+                "Разные пароли для сайтов",
+                "Длина пароля > 8 символов",
+                "Двухфакторная аутентификация",
+                "Приватные соцсети",
+                "Регулярные обновления ПО",
+                "Резервные копии файлов",
+                "Знание как жаловаться",
+                "Легальный софт",
+                "Проверка ссылок",
+                "Защита личных данных"
+            ];
+            
+            // Проверяем каждый вопрос
+            let resultsHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                let isCorrect = false;
+                
+                if (i === 8 || i === 10) {
+                    // Для вопросов 8 и 10 ответ "нет" это хорошо
+                    isCorrect = answers[i] === 'no';
+                } else {
+                    isCorrect = answers[i] === 'yes';
+                }
+                
+                if (isCorrect) score++;
+                
+                resultsHTML += `
+                    <div class="check-item">
+                        <span>${checkItems[i-1]}</span>
+                        <span style="color: ${isCorrect ? '#27ae60' : '#e74c3c'}; font-weight: bold;">
+                            ${isCorrect ? '✅ ВЫПОЛНЯЕТСЯ' : '❌ ТРЕБУЕТ РАБОТЫ'}
+                        </span>
+                    </div>
+                `;
+            }
+            
+            const percent = Math.round((score / 10) * 100);
+            
+            // Определяем статус
+            let status, statusColor, statusEmoji;
+            if (percent >= 90) {
+                status = "КИБЕР-ГЕРОЙ";
+                statusEmoji = "🏆";
+                statusColor = "#27ae60";
+            } else if (percent >= 70) {
+                status = "ЗАЩИЩЁННЫЙ";
+                statusEmoji = "✅";
+                statusColor = "#2ecc71";
+            } else if (percent >= 50) {
+                status = "ОСОЗНАННЫЙ";
+                statusEmoji = "⚠️";
+                statusColor = "#f39c12";
+            } else if (percent >= 30) {
+                status = "НАЧИНАЮЩИЙ";
+                statusEmoji = "📚";
+                statusColor = "#e67e22";
+            } else {
+                status = "ТРЕВОГА";
+                statusEmoji = "🚨";
+                statusColor = "#e74c3c";
+            }
+            
+            // Обновляем результаты
+            document.getElementById('userInfo').innerHTML = `
+                <div style="font-size: 18px; font-weight: bold;">${name} / ${alias}</div>
+                <div style="font-size: 16px; margin-top: 5px;">Возраст: ${age} лет</div>
+                <div style="font-size: 14px; margin-top: 5px; color: rgba(255,255,255,0.8);">
+                    Дата создания: ${new Date().toLocaleDateString('ru-RU', { 
+                        day: 'numeric', 
+                        month: 'long', 
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })}
+                </div>
+            `;
+            
+            document.getElementById('scoreCircle').innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; font-weight: bold;">${percent}%</div>
+                    <div style="font-size: 14px;">${score}/10 баллов</div>
+                </div>
+            `;
+            
+            document.getElementById('scoreCircle').style.borderColor = statusColor;
+            document.getElementById('statusText').innerHTML = `${statusEmoji} ${status}`;
+            document.getElementById('statusText').style.color = statusColor;
+            
+            // Добавляем результаты проверки
+            document.getElementById('checkResultsList').innerHTML = resultsHTML;
+            
+            // Советы по безопасности
+            const tips = [
+                { emoji: "💪", text: "Используйте сложные пароли (12+ символов, буквы+цифры+символы)" },
+                { emoji: "🛡️", text: "Включайте двухфакторную аутентификацию везде где это возможно" },
+                { emoji: "📝", text: "Используйте менеджер паролей (Bitwarden, KeePass, LastPass)" },
+                { emoji: "🔄", text: "Никогда не используйте один пароль на разных сайтах" },
+                { emoji: "🔍", text: "Регулярно проверяйте историю входов в свои аккаунты" },
+                { emoji: "📱", text: "Обновляйте приложения и операционную систему" },
+                { emoji: "🌐", text: "Используйте VPN в общественных Wi-Fi сетях" },
+                { emoji: "🚫", text: "Не сохраняйте пароли в браузере" },
+                { emoji: "📧", text: "Создайте отдельный email для важных аккаунтов" },
+                { emoji: "🕵️", text: "Будьте осторожны с персональными данными в соцсетях" },
+                { emoji: "🔐", text: "Меняйте пароли каждые 3-6 месяцев" },
+                { emoji: "📸", text: "Отключайте геолокацию на фото из соцсетей" },
+                { emoji: "👥", text: "Проверяйте список друзей и подписчиков" },
+                { emoji: "🚨", text: "Сохраняйте скриншоты при кибербуллинге" },
+                { emoji: "📞", text: "Знайте телефоны доверия: 8-800-2000-122" }
+            ];
+            
+            let tipsHTML = '';
+            tips.forEach(tip => {
+                tipsHTML += `
+                    <div class="tip-item">
+                        <span class="tip-emoji">${tip.emoji}</span>
+                        <span>${tip.text}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('tipsList').innerHTML = tipsHTML;
+            
+            // План действий
+            let actionPlanHTML = '';
+            const weakPoints = [];
+            
+            // Определяем слабые места
+            for (let i = 1; i <= 10; i++) {
+                let isCorrect = false;
+                
+                if (i === 8 || i === 10) {
+                    isCorrect = answers[i] === 'no';
+                } else {
+                    isCorrect = answers[i] === 'yes';
+                }
+                
+                if (!isCorrect) {
+                    weakPoints.push(checkItems[i-1]);
+                }
+            }
+            
+            if (weakPoints.length > 0) {
+                actionPlanHTML += '<p style="color: #e74c3c; margin-bottom: 10px;"><strong>⚠️ Сначала улучшите эти пункты:</strong></p>';
+                weakPoints.forEach(point => {
+                    actionPlanHTML += `<div class="tip-item">❌ ${point}</div>`;
+                });
+                actionPlanHTML += `<div class="tip-item" style="margin-top: 10px; background: #e8f5e9;">
+                    <span class="tip-emoji">📅</span>
+                    <span>Пересмотрите кодекс через 30 дней</span>
+                </div>`;
+            } else {
+                actionPlanHTML += '<p style="color: #27ae60; margin-bottom: 10px;">🎉 <strong>Отлично! Все правила соблюдаются.</strong></p>';
+                actionPlanHTML += '<div class="tip-item">🌟 Расскажите другу о кибербезопасности</div>';
+                actionPlanHTML += '<div class="tip-item">📱 Помогите настроить двухфакторную аутентификацию</div>';
+                actionPlanHTML += '<div class="tip-item">🔒 Проверьте настройки приватности вместе</div>';
+            }
+            
+            document.getElementById('actionPlan').innerHTML = actionPlanHTML;
+            
+            // Генерируем пароль
+            const words = ['Солнце', 'Гора', 'Река', 'Лес', 'Книга', 'Звезда', 'Океан', 'Ветер'];
+            const symbols = ['!', '@', '#', '$', '%'];
+            const password = `${words[Math.floor(Math.random() * words.length)]}${symbols[Math.floor(Math.random() * symbols.length)]}${Math.floor(Math.random() * 90 + 10)}${words[Math.floor(Math.random() * words.length)]}`;
+            document.getElementById('generatedPassword').textContent = password;
+            
+            // Показываем результат
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Автозаполнение для демонстрации (можно удалить)
+        document.getElementById('userName').value = 'Мария';
+        document.getElementById('userAlias').value = 'Цифровая_Защитница';
+        document.getElementById('userAge').value = '15';
+        
+        // Автовыбор ответов для демонстрации
+        setTimeout(() => {
+            // Для большинства вопросов выбираем "да"
+            for (let i = 1; i <= 10; i++) {
+                if (i === 8 || i === 10) {
+                    // Для вопросов 8 и 10 выбираем "нет" (это хорошо)
+                    document.querySelector(`.option-btn[data-question="${i}"][data-value="no"]`).click();
+                } else {
+                    document.querySelector(`.option-btn[data-question="${i}"][data-value="yes"]`).click();
+                }
+            }
+        }, 500);
+    </script>
+</body>
+</html>
